@@ -29,6 +29,8 @@ class Peminjaman extends Model
         'catatan_petugas',
         'diverifikasi_oleh',
         'diverifikasi_pada',
+        'dilaporkan_kembali_pada',
+        'catatan_peminjam_kembali',
     ];
 
     protected function casts(): array
@@ -37,6 +39,7 @@ class Peminjaman extends Model
             'waktu_mulai' => 'datetime',
             'waktu_selesai' => 'datetime',
             'diverifikasi_pada' => 'datetime',
+            'dilaporkan_kembali_pada' => 'datetime',
             'status' => StatusPeminjaman::class,
         ];
     }
@@ -96,5 +99,17 @@ class Peminjaman extends Model
     {
         return in_array($this->status, [StatusPeminjaman::Menunggu, StatusPeminjaman::Disetujui], true)
             && now()->lt($this->waktu_mulai);
+    }
+
+    public function bisaLaporkanKembali(): bool
+    {
+        return $this->status === StatusPeminjaman::Disetujui
+            && $this->dilaporkan_kembali_pada === null;
+    }
+
+    public function sudahDilaporkanKembali(): bool
+    {
+        return $this->status === StatusPeminjaman::Disetujui
+            && $this->dilaporkan_kembali_pada !== null;
     }
 }

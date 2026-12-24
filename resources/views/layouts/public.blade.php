@@ -28,7 +28,7 @@
                 </nav>
             </div>
             <div class="d-flex align-items-center gap-2">
-                <a href="{{ route('super-admin.login') }}" class="btn btn-outline-secondary btn-sm">Panel Penyedia</a>
+                <a href="{{ route('login') }}" class="btn btn-outline-secondary btn-sm">Masuk</a>
                 <a href="{{ route('daftar.create') }}" class="btn btn-primary btn-sm">Mulai Gratis</a>
             </div>
         </div>

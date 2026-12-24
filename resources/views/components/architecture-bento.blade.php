@@ -19,7 +19,7 @@
                         <div class="border rounded overflow-hidden" style="background: #0E0F12;">
                             <div class="em-log-row">
                                 <span class="fk-badge fk-badge-disetujui">Diizinkan</span>
-                                <span class="text-white text-truncate">Pengajuan Kantor Contoh · Slot terkunci</span>
+                                <span class="text-white text-truncate">Pengajuan PT Borneo Digital · Slot terkunci</span>
                                 <span class="fk-mono text-muted">12ms</span>
                             </div>
                             <div class="em-log-row">

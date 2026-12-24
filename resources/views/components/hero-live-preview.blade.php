@@ -3,7 +3,7 @@
     <div class="hero-preview-bar">
         <div class="d-flex align-items-center gap-2 min-w-0">
             <x-brand-logo :size="20" />
-            <span class="fw-semibold text-white small text-truncate">Kampus Contoh</span>
+            <span class="fw-semibold text-white small text-truncate">Fakultas Teknik ULM</span>
             <span class="text-muted small d-none d-sm-inline">/ Peminjaman</span>
         </div>
 
@@ -107,7 +107,7 @@
                 <div class="hero-subpanel h-100">
                     <div class="hero-subpanel-head">
                         <span>Aktivitas Sistem</span>
-                        <span class="fk-mono">Kampus Contoh</span>
+                        <span class="fk-mono">FT ULM</span>
                     </div>
                     <div class="hero-feed">
                         <div class="hero-feed-item is-active" data-hero-feed="0">

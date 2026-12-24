@@ -10,9 +10,9 @@
     <div class="sc-tenant-diagram">
         <div class="sc-tenant-row">
             <div class="sc-tenant-box">
-                <span class="fk-org-logo" style="width: 24px; height: 24px; font-size: 0.65rem;">KC</span>
+                <span class="fk-org-logo" style="width: 24px; height: 24px; font-size: 0.65rem;">FT</span>
                 <div>
-                    <div class="small fw-medium text-white">Kampus Contoh</div>
+                    <div class="small fw-medium text-white">Fakultas Teknik ULM</div>
                     <div class="text-muted" style="font-size: 0.68rem;">Ruang Kerja #01</div>
                 </div>
             </div>

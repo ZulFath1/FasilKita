@@ -5,15 +5,9 @@
 @section('content')
 <div class="fk-auth-card">
     <div class="text-center mb-4">
-        <div class="fk-org-logo mx-auto mb-2" style="width: 52px; height: 52px; font-size: 1rem;">
-            @if($organisasi->logo)
-                <img src="{{ asset('storage/' . $organisasi->logo) }}" alt="Logo {{ $organisasi->nama }}">
-            @else
-                {{ $organisasi->initials() }}
-            @endif
-        </div>
-        <h1 class="h5 fw-bold mb-1">{{ $organisasi->nama }}</h1>
-        <div class="text-muted small">{{ $organisasi->jenis }}</div>
+        <div class="d-inline-block mb-2"><x-brand-logo :size="42" /></div>
+        <h1 class="h5 fw-bold mb-1">FasilKita</h1>
+        <div class="text-muted small">Masuk ke <span class="text-white fw-medium">{{ $organisasi->nama }}</span></div>
     </div>
 
     @if($errors->any())
@@ -45,14 +39,12 @@
     </form>
 
     <div class="text-center mt-3 pt-3 border-top small">
-        <span class="text-muted">Belum punya akun?</span>
-        <a href="{{ route('tenant.register', $organisasi) }}" class="text-decoration-none fw-semibold text-white">Daftar dengan kode gabung</a>
+        <span class="text-muted">Belum terdaftar di {{ $organisasi->nama }}?</span>
+        <a href="{{ route('tenant.register', $organisasi) }}" class="text-decoration-none fw-semibold text-white">Daftar Anggota</a>
     </div>
 </div>
 
-<div class="mt-3 text-muted small d-flex align-items-center gap-2">
+<div class="mt-3 text-muted small">
     <span>Didukung oleh <a href="{{ route('landing') }}" class="text-decoration-none fw-semibold text-white">FasilKita</a></span>
-    <span>·</span>
-    <span class="fk-mono">/{{ $organisasi->slug }}</span>
 </div>
 @endsection

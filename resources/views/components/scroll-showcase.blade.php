@@ -89,7 +89,7 @@
                             <div class="hero-preview-bar">
                                 <div class="d-flex align-items-center gap-2">
                                     <x-brand-logo :size="20" />
-                                    <span class="fw-semibold text-white small" id="scWindowTitle">Kampus Contoh / Jadwal &amp; Kunci</span>
+                                    <span class="fw-semibold text-white small" id="scWindowTitle">Fakultas Teknik ULM / Jadwal &amp; Kunci</span>
                                 </div>
                                 <div class="d-flex align-items-center gap-2">
                                     <span class="em-live-dot"></span>

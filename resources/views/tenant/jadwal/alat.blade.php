@@ -48,7 +48,7 @@
                 <div class="at-media-wrap">
                     <img src="{{ $imgSrc }}" alt="{{ $alat->nama_alat }}" class="at-media-thumb">
                 </div>
-                <div class="fk-panel-body flex-grow-1">
+                <div class="fk-panel-body flex-grow-1 d-flex flex-column">
                     <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
                         <span class="fk-mono small text-muted">{{ $alat->kode_alat }}</span>
                         <span class="fk-badge fk-badge-{{ $alat->kondisi->value }}">{{ $alat->kondisi->label() }}</span>
@@ -56,17 +56,19 @@
                     <h2 class="h6 fw-semibold mb-1">{{ $alat->nama_alat }}</h2>
                     <div class="text-muted small mb-3">{{ $alat->kategori }} · {{ $alat->lokasi_simpan }}</div>
 
-                    <div class="p-2 rounded border small d-flex justify-content-between align-items-center fk-subbar">
-                        <span class="text-muted">Sisa stok</span>
-                        <span class="fk-mono fw-semibold {{ $stok['sisa'] > 0 ? 'text-success' : 'text-danger' }}">
-                            {{ $stok['sisa'] }} / {{ $stok['total'] }} unit
-                        </span>
-                    </div>
-                    @if($stok['terlambat'] > 0)
-                        <div class="text-danger small mt-1" style="font-size: 0.75rem;">
-                            <i class="bi bi-clock-history me-1"></i>{{ $stok['terlambat'] }} unit belum dikembalikan (terlambat).
+                    <div class="mt-auto">
+                        <div class="p-2 rounded border small d-flex justify-content-between align-items-center fk-subbar">
+                            <span class="text-muted">Sisa stok</span>
+                            <span class="fk-mono fw-semibold {{ $stok['sisa'] > 0 ? 'text-success' : 'text-danger' }}">
+                                {{ $stok['sisa'] }} / {{ $stok['total'] }} unit
+                            </span>
                         </div>
-                    @endif
+                        @if($stok['terlambat'] > 0)
+                            <div class="text-danger small mt-1" style="font-size: 0.75rem;">
+                                <i class="bi bi-clock-history me-1"></i>{{ $stok['terlambat'] }} unit belum dikembalikan (terlambat).
+                            </div>
+                        @endif
+                    </div>
                 </div>
             </div>
         </div>

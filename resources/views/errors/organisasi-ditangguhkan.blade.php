@@ -9,7 +9,7 @@
     </div>
     <h1 class="h5 fw-bold mb-2">Akses Organisasi Ditangguhkan</h1>
     <p class="text-muted small mb-3">
-        Layanan untuk <strong>{{ $organisasi->nama }}</strong> (<span class="fk-mono">/{{ $organisasi->slug }}</span>) sedang ditangguhkan sementara oleh penyedia layanan FasilKita.
+        Layanan untuk <strong>{{ $organisasi->nama }}</strong> sedang ditangguhkan sementara oleh penyedia layanan FasilKita.
     </p>
     <p class="text-muted small mb-4">
         Hubungi admin organisasi Anda atau tim penyedia untuk mengaktifkan kembali layanan.

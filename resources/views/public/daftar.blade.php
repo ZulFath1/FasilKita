@@ -110,7 +110,7 @@
                         </label>
                     @endforeach
                     <div class="small text-muted">
-                        Paket berbayar membuat tagihan simulasi yang diaktifkan setelah dikonfirmasi Super Admin. Sambil menunggu, organisasi langsung dapat menggunakan batas paket Gratis.
+                        Paket berbayar membuat tagihan simulasi yang diaktifkan setelah dikonfirmasi Tim Penyedia. Sambil menunggu, organisasi langsung dapat menggunakan batas paket Gratis.
                     </div>
                 </div>
             </div>

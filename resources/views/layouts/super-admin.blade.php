@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Panel Super Admin') — FasilKita</title>
+    <title>@yield('title', 'Panel Penyedia') — FasilKita</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +19,7 @@
             <x-brand-logo :size="28" />
             <div>
                 <div class="fw-semibold text-white" style="font-size: 0.88rem;">FasilKita</div>
-                <div style="font-size: 0.72rem; color: var(--cal-ink-muted);">Super Admin Penyedia</div>
+                <div style="font-size: 0.72rem; color: var(--cal-ink-muted);">Tim Penyedia</div>
             </div>
         </div>
         <nav class="fk-sidebar-nav">
@@ -48,9 +48,9 @@
     <div class="fk-main">
         <header class="fk-topbar">
             <div class="at-breadcrumb">
-                <span class="text-muted">Super Admin</span>
+                <span class="text-muted">Panel Penyedia</span>
                 <span class="at-breadcrumb-sep">/</span>
-                <h1 class="h6 mb-0 fw-semibold text-white" style="font-size: 0.88rem;">@yield('page_title', 'Panel Super Admin')</h1>
+                <h1 class="h6 mb-0 fw-semibold text-white" style="font-size: 0.88rem;">@yield('page_title', 'Panel Penyedia')</h1>
             </div>
             <div class="d-flex align-items-center gap-2">
                 <a href="{{ route('landing') }}" class="btn btn-outline-secondary btn-sm">Halaman Publik</a>

@@ -48,15 +48,15 @@
 <section id="organisasi-contoh" class="em-section">
     <div class="em-container">
         <div class="mb-5">
-            <h2 class="em-section-title mb-2">Coba tiga organisasi demo.</h2>
+            <h2 class="em-section-title mb-2">Jelajahi tiga ruang kerja aktif.</h2>
             <p class="em-lead mb-0">Aturan dokumen, persetujuan, dan batas paket berbeda pada satu aplikasi.</p>
         </div>
 
         @php
             $orgThumbs = [
-                'kampus-contoh' => 'images/placeholders/room-seminar.jpg',
-                'kantor-contoh' => 'images/placeholders/room-meeting.jpg',
-                'studio-nada' => 'images/placeholders/room-studio.jpg',
+                'ft-ulm' => 'images/placeholders/room-seminar.jpg',
+                'borneo-digital' => 'images/placeholders/room-meeting.jpg',
+                'nada-studio' => 'images/placeholders/room-studio.jpg',
             ];
         @endphp
 
@@ -82,9 +82,7 @@
                                 <dt class="col-5 fw-normal">Dokumen PDF</dt>
                                 <dd class="col-7 text-white mb-1">{{ $org->wajib_dokumen ? 'Wajib' : 'Opsional' }}</dd>
                                 <dt class="col-5 fw-normal">Persetujuan</dt>
-                                <dd class="col-7 text-white mb-1">{{ $org->isOtomatis() ? 'Otomatis' : 'Manual' }}</dd>
-                                <dt class="col-5 fw-normal">Kode Gabung</dt>
-                                <dd class="col-7 fk-mono text-white mb-0">{{ $org->kode_gabung }}</dd>
+                                <dd class="col-7 text-white mb-0">{{ $org->isOtomatis() ? 'Otomatis' : 'Manual' }}</dd>
                             </dl>
                         </div>
                         <div class="px-4 py-3 border-top fk-subbar fk-panel-footer d-flex justify-content-between align-items-center">

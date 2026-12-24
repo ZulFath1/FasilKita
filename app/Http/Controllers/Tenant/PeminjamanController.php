@@ -140,6 +140,24 @@ class PeminjamanController extends Controller
             ->with('success', "Pengajuan {$peminjaman->kode_peminjaman} telah dibatalkan.");
     }
 
+    public function reportReturn(Request $request, Organisasi $organisasi, Peminjaman $peminjaman): RedirectResponse
+    {
+        Gate::authorize('reportReturn', $peminjaman);
+
+        $validated = $request->validate([
+            'catatan_peminjam_kembali' => ['nullable', 'string', 'max:300'],
+        ]);
+
+        $this->peminjamanService->laporkanPengembalian(
+            $peminjaman,
+            $request->user(),
+            $validated['catatan_peminjam_kembali'] ?? null,
+        );
+
+        return redirect()->route('tenant.peminjaman.show', [$organisasi, $peminjaman])
+            ->with('success', "Laporan pengembalian {$peminjaman->kode_peminjaman} telah dikirim ke petugas untuk verifikasi.");
+    }
+
     public function destroy(Organisasi $organisasi, Peminjaman $peminjaman): RedirectResponse
     {
         Gate::authorize('delete', $peminjaman);

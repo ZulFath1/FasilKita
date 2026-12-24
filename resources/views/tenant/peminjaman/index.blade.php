@@ -46,7 +46,14 @@
                             {{ $p->waktu_mulai->format('d/m/Y H:i') }}<br>
                             s.d. {{ $p->waktu_selesai->format('d/m/Y H:i') }}
                         </td>
-                        <td><span class="{{ $p->status->badgeClass() }}">{{ $p->status->label() }}</span></td>
+                        <td>
+                            <span class="{{ $p->status->badgeClass() }}">{{ $p->status->label() }}</span>
+                            @if($p->sudahDilaporkanKembali())
+                                <div class="mt-1"><span class="fk-badge fk-badge-selesai">Menunggu Cek Petugas</span></div>
+                            @elseif($p->isTerlambat())
+                                <div class="mt-1"><span class="fk-badge fk-badge-ditolak">Terlambat</span></div>
+                            @endif
+                        </td>
                         <td class="text-end text-nowrap">
                             <a href="{{ route('tenant.peminjaman.show', [$org, $p]) }}" class="btn btn-outline-secondary btn-sm">Detail</a>
                             @if($p->bisaDiubahPeminjam())

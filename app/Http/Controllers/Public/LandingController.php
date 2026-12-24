@@ -13,7 +13,7 @@ class LandingController extends Controller
     {
         $paketList = Paket::orderBy('harga_bulanan')->get();
         $organisasiContoh = Organisasi::where('status', 'aktif')
-            ->whereIn('slug', ['kampus-contoh', 'kantor-contoh', 'studio-nada'])
+            ->whereIn('slug', ['ft-ulm', 'borneo-digital', 'nada-studio'])
             ->get();
 
         return view('public.landing', [

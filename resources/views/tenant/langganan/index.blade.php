@@ -101,7 +101,7 @@
                             @if($t->mulai_pada && $t->berakhir_pada)
                                 {{ $t->mulai_pada->format('d/m/Y') }} – {{ $t->berakhir_pada->format('d/m/Y') }}
                             @else
-                                Menunggu konfirmasi Super Admin
+                                Menunggu konfirmasi Tim Penyedia
                             @endif
                         </td>
                         <td><span class="fk-badge fk-badge-{{ $t->status->value }}">{{ $t->status->label() }}</span></td>

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Public\DaftarOrganisasiController;
 use App\Http\Controllers\Public\LandingController;
+use App\Http\Controllers\Public\LoginController as PublicLoginController;
 use App\Http\Controllers\SuperAdmin\AuthController as SuperAdminAuthController;
 use App\Http\Controllers\SuperAdmin\OrganisasiController as SuperAdminOrganisasiController;
 use App\Http\Controllers\SuperAdmin\PaketController as SuperAdminPaketController;
@@ -24,6 +25,8 @@ use Illuminate\Support\Facades\Route;
 
 // 1. Halaman Publik FasilKita
 Route::get('/', [LandingController::class, 'index'])->name('landing');
+Route::get('/login', [PublicLoginController::class, 'showLogin'])->name('login');
+Route::post('/login', [PublicLoginController::class, 'login'])->name('login.post');
 Route::get('/daftar', [DaftarOrganisasiController::class, 'create'])->name('daftar.create');
 Route::post('/daftar', [DaftarOrganisasiController::class, 'store'])->name('daftar.store');
 
@@ -81,6 +84,7 @@ Route::prefix('{organisasi:slug}')
             Route::get('/peminjaman/{peminjaman}/ubah', [PeminjamanController::class, 'edit'])->name('peminjaman.edit');
             Route::put('/peminjaman/{peminjaman}', [PeminjamanController::class, 'update'])->name('peminjaman.update');
             Route::post('/peminjaman/{peminjaman}/batal', [PeminjamanController::class, 'cancel'])->name('peminjaman.cancel');
+            Route::post('/peminjaman/{peminjaman}/lapor-kembali', [PeminjamanController::class, 'reportReturn'])->name('peminjaman.report-return');
             Route::delete('/peminjaman/{peminjaman}', [PeminjamanController::class, 'destroy'])->name('peminjaman.destroy');
             Route::get('/peminjaman/{peminjaman}/dokumen', [PeminjamanController::class, 'dokumen'])->name('peminjaman.dokumen');
 

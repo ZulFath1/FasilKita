@@ -46,8 +46,8 @@
                     <div class="row g-2">
                         @foreach(['ruangan' => 'Ruangan saja', 'alat' => 'Alat saja', 'keduanya' => 'Ruangan + Alat'] as $val => $lbl)
                             <div class="col-sm-4">
-                                <label class="fk-plan-card py-2 px-3 d-flex align-items-center gap-2 mb-0">
-                                    <input type="radio" name="jenis" value="{{ $val }}" class="form-check-input mt-0" @checked($defaultJenis === $val)>
+                                <label class="fk-plan-card h-100 py-2 px-2 px-xl-3 d-flex align-items-center gap-2 mb-0">
+                                    <input type="radio" name="jenis" value="{{ $val }}" class="form-check-input mt-0 flex-shrink-0" @checked($defaultJenis === $val)>
                                     <span class="small fw-semibold">{{ $lbl }}</span>
                                 </label>
                             </div>

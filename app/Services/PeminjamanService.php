@@ -225,6 +225,31 @@ class PeminjamanService
         return $peminjaman;
     }
 
+    public function laporkanPengembalian(Peminjaman $peminjaman, User $peminjam, ?string $catatan = null): Peminjaman
+    {
+        if (! $peminjaman->bisaLaporkanKembali()) {
+            throw ValidationException::withMessages(['status' => 'Pengembalian hanya dapat dilaporkan untuk peminjaman aktif yang belum dilaporkan.']);
+        }
+
+        $peminjaman->update([
+            'dilaporkan_kembali_pada' => now(),
+            'catatan_peminjam_kembali' => $catatan,
+        ]);
+
+        $petugasList = User::where('organisasi_id', $peminjaman->organisasi_id)
+            ->where('is_active', true)
+            ->whereIn('role', [UserRole::Admin->value, UserRole::Petugas->value])
+            ->get();
+
+        Notification::send($petugasList, new StatusPeminjamanNotification(
+            $peminjaman->fresh(),
+            'Konfirmasi Pengembalian Masuk',
+            "{$peminjam->nama} melaporkan {$peminjaman->kode_peminjaman} sudah dikembalikan dan menunggu verifikasi petugas."
+        ));
+
+        return $peminjaman->fresh();
+    }
+
     public function catatPengembalian(Peminjaman $peminjaman, User $petugas, array $data): Pengembalian
     {
         if ($peminjaman->status !== StatusPeminjaman::Disetujui) {

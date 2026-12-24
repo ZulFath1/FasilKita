@@ -13,7 +13,9 @@
                 <div class="d-flex align-items-center gap-2">
                     <span class="fk-mono fw-bold">{{ $peminjaman->kode_peminjaman }}</span>
                     <span class="{{ $peminjaman->status->badgeClass() }}">{{ $peminjaman->status->label() }}</span>
-                    @if($peminjaman->isTerlambat())
+                    @if($peminjaman->sudahDilaporkanKembali())
+                        <span class="fk-badge fk-badge-selesai">Menunggu Cek Petugas</span>
+                    @elseif($peminjaman->isTerlambat())
                         <span class="fk-badge fk-badge-ditolak">Terlambat Kembali</span>
                     @endif
                 </div>
@@ -119,6 +121,45 @@
                         <div>{{ $peminjaman->pengembalian->catatan ?: '—' }}</div>
                     </div>
                     <div class="text-muted">Dicatat oleh: {{ $peminjaman->pengembalian->pencatat?->nama }}</div>
+                </div>
+            </div>
+        @elseif($peminjaman->sudahDilaporkanKembali())
+            <div class="fk-panel">
+                <div class="fk-panel-header flex-wrap">
+                    <h2 class="fk-panel-title">Pengembalian Dilaporkan</h2>
+                    <span class="fk-badge fk-badge-selesai">Menunggu Cek</span>
+                </div>
+                <div class="fk-panel-body small">
+                    <div class="mb-2">
+                        <div class="text-muted">Dilaporkan pada</div>
+                        <div class="fk-mono fw-semibold">{{ $peminjaman->dilaporkan_kembali_pada->format('d/m/Y H:i') }} WITA</div>
+                    </div>
+                    @if($peminjaman->catatan_peminjam_kembali)
+                        <div class="mb-2">
+                            <div class="text-muted">Catatan Peminjam</div>
+                            <div class="p-2 rounded border fk-subbar mt-1">{{ $peminjaman->catatan_peminjam_kembali }}</div>
+                        </div>
+                    @endif
+                    <p class="text-muted mb-0">Petugas telah menerima notifikasi dan akan segera memverifikasi kondisi fasilitas untuk menandai peminjaman selesai.</p>
+                </div>
+            </div>
+        @elseif(auth()->user()->can('reportReturn', $peminjaman))
+            <div class="fk-panel">
+                <div class="fk-panel-header">
+                    <h2 class="fk-panel-title">Konfirmasi Pengembalian</h2>
+                </div>
+                <div class="fk-panel-body small">
+                    <p class="text-muted mb-3">Sudah selesai memakai ruangan atau mengembalikan alat? Laporkan agar petugas segera memverifikasi dan mengubah status menjadi selesai.</p>
+                    <form method="POST" action="{{ route('tenant.peminjaman.report-return', [$org, $peminjaman]) }}">
+                        @csrf
+                        <div class="mb-3">
+                            <label class="form-label" for="catatan_peminjam_kembali">Catatan (Opsional)</label>
+                            <textarea id="catatan_peminjam_kembali" name="catatan_peminjam_kembali" rows="2" class="form-control form-control-sm" placeholder="Contoh: kunci & proyektor sudah diserahkan di loket sarpras"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-sm w-100">
+                            <i class="bi bi-check2-circle me-1"></i>Laporkan Sudah Dikembalikan
+                        </button>
+                    </form>
                 </div>
             </div>
         @endif

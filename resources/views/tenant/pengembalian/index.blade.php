@@ -30,7 +30,16 @@
                         <td>{{ $p->ringkasanObjek() }}</td>
                         <td class="fk-mono small">
                             {{ $p->waktu_selesai->format('d/m/Y H:i') }}
-                            @if($p->isTerlambat())
+                            @if($p->sudahDilaporkanKembali())
+                                <div class="mt-1">
+                                    <span class="fk-badge fk-badge-selesai">Dilaporkan Kembali · {{ $p->dilaporkan_kembali_pada->format('H:i') }}</span>
+                                </div>
+                                @if($p->catatan_peminjam_kembali)
+                                    <div class="text-muted mt-1" style="font-family: inherit; font-size: 0.75rem;">
+                                        "{{ $p->catatan_peminjam_kembali }}"
+                                    </div>
+                                @endif
+                            @elseif($p->isTerlambat())
                                 <span class="fk-badge fk-badge-ditolak ms-1">Terlambat</span>
                             @endif
                         </td>

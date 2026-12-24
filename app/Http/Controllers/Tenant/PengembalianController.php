@@ -22,6 +22,7 @@ class PengembalianController extends Controller
     {
         $aktifList = Peminjaman::with(['peminjam', 'ruangan', 'detailAlat.alat'])
             ->where('status', StatusPeminjaman::Disetujui->value)
+            ->orderByRaw('CASE WHEN dilaporkan_kembali_pada IS NOT NULL THEN 0 ELSE 1 END')
             ->orderBy('waktu_selesai')
             ->get();
 

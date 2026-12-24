@@ -5,13 +5,7 @@
 @section('content')
 <div class="fk-auth-card" style="max-width: 460px;">
     <div class="text-center mb-3">
-        <div class="fk-org-logo mx-auto mb-2" style="width: 46px; height: 46px;">
-            @if($organisasi->logo)
-                <img src="{{ asset('storage/' . $organisasi->logo) }}" alt="Logo {{ $organisasi->nama }}">
-            @else
-                {{ $organisasi->initials() }}
-            @endif
-        </div>
+        <div class="d-inline-block mb-2"><x-brand-logo :size="40" /></div>
         <h1 class="h5 fw-bold mb-1">Daftar Anggota {{ $organisasi->nama }}</h1>
         <p class="text-muted small mb-0">Masukkan kode gabung yang diberikan oleh admin organisasi Anda.</p>
     </div>
@@ -30,7 +24,7 @@
         @csrf
         <div class="mb-3">
             <label class="form-label" for="kode_gabung">Kode Gabung Organisasi</label>
-            <input type="text" id="kode_gabung" name="kode_gabung" class="form-control fk-mono text-uppercase" value="{{ old('kode_gabung') }}" placeholder="Contoh: {{ $organisasi->kode_gabung }}" required>
+            <input type="text" id="kode_gabung" name="kode_gabung" class="form-control fk-mono text-uppercase" value="{{ old('kode_gabung') }}" placeholder="Masukkan kode dari admin" required>
         </div>
 
         <div class="mb-3">

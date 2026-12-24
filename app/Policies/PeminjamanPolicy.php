@@ -34,6 +34,15 @@ class PeminjamanPolicy
         return (int) $user->id === (int) $peminjaman->user_id && $peminjaman->bisaDibatalkanPeminjam();
     }
 
+    public function reportReturn(User $user, Peminjaman $peminjaman): bool
+    {
+        if ((int) $user->organisasi_id !== (int) $peminjaman->organisasi_id) {
+            return false;
+        }
+
+        return (int) $user->id === (int) $peminjaman->user_id && $peminjaman->bisaLaporkanKembali();
+    }
+
     public function delete(User $user, Peminjaman $peminjaman): bool
     {
         if ((int) $user->organisasi_id !== (int) $peminjaman->organisasi_id) {

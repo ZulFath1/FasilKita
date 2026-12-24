@@ -44,9 +44,9 @@
         const winBadge = document.getElementById('scWindowBadge');
 
         const meta = [
-            { title: 'Kampus Contoh / Jadwal & Kunci', badge: 'SISTEM 01 / 04' },
-            { title: 'Kampus Contoh / Inventaris Alat', badge: 'SISTEM 02 / 04' },
-            { title: 'Kampus Contoh / Alur Persetujuan', badge: 'SISTEM 03 / 04' },
+            { title: 'Fakultas Teknik ULM / Jadwal & Kunci', badge: 'SISTEM 01 / 04' },
+            { title: 'Fakultas Teknik ULM / Inventaris Alat', badge: 'SISTEM 02 / 04' },
+            { title: 'Fakultas Teknik ULM / Alur Persetujuan', badge: 'SISTEM 03 / 04' },
             { title: 'FasilKita / Isolasi Multi-Tenant', badge: 'SISTEM 04 / 04' },
         ];
 
