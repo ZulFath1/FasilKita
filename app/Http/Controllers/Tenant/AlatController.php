@@ -64,7 +64,18 @@ class AlatController extends Controller
         }
 
         $validated['organisasi_id'] = $organisasi->id;
-        Alat::create($validated);
+        // Kode milik data yang sudah dihapus boleh dipakai lagi: baris lama dipulihkan dan diisi data baru.
+        $terhapus = Alat::onlyTrashed()
+            ->where('organisasi_id', $organisasi->id)
+            ->where('kode_alat', $validated['kode_alat'])
+            ->first();
+
+        if ($terhapus) {
+            $terhapus->restore();
+            $terhapus->update($validated);
+        } else {
+            Alat::create($validated);
+        }
 
         return redirect()->route('tenant.alat.index', $organisasi)
             ->with('success', 'Data alat baru berhasil ditambahkan.');
@@ -119,6 +130,7 @@ class AlatController extends Controller
                 'max:30',
                 Rule::unique('alat', 'kode_alat')
                     ->where('organisasi_id', $organisasi->id)
+                    ->where(fn ($q) => $alat ? $q : $q->whereNull('deleted_at'))
                     ->ignore($alat?->id),
             ],
             'nama_alat' => ['required', 'string', 'max:120'],

@@ -41,7 +41,7 @@ class PengembalianController extends Controller
     public function store(Request $request, Organisasi $organisasi, Peminjaman $peminjaman): RedirectResponse
     {
         $validated = $request->validate([
-            'waktu_kembali' => ['required', 'date'],
+            'waktu_kembali' => ['required', 'date', 'after_or_equal:' . $peminjaman->waktu_mulai->format('Y-m-d H:i:s')],
             'kondisi_kembali' => ['required', Rule::in(array_column(KondisiBarang::cases(), 'value'))],
             'catatan' => ['nullable', 'string', 'max:500'],
         ]);

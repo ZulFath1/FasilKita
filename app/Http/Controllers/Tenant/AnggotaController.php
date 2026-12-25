@@ -130,6 +130,10 @@ class AnggotaController extends Controller
             'password' => ['nullable', 'string', 'min:8'],
         ]);
 
+        if ((int) $anggota->id === (int) $request->user()->id && $validated['role'] !== 'admin') {
+            return back()->withInput()->withErrors(['role' => 'Anda tidak dapat mengubah peran akun Anda sendiri.']);
+        }
+
         $payload = [
             'nama' => $validated['nama'],
             'nomor_identitas' => $validated['nomor_identitas'],

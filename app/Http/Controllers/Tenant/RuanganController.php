@@ -61,7 +61,18 @@ class RuanganController extends Controller
         }
 
         $validated['organisasi_id'] = $organisasi->id;
-        Ruangan::create($validated);
+        // Kode milik data yang sudah dihapus boleh dipakai lagi: baris lama dipulihkan dan diisi data baru.
+        $terhapus = Ruangan::onlyTrashed()
+            ->where('organisasi_id', $organisasi->id)
+            ->where('kode_ruangan', $validated['kode_ruangan'])
+            ->first();
+
+        if ($terhapus) {
+            $terhapus->restore();
+            $terhapus->update($validated);
+        } else {
+            Ruangan::create($validated);
+        }
 
         return redirect()->route('tenant.ruangan.index', $organisasi)
             ->with('success', 'Ruangan baru berhasil ditambahkan.');
@@ -125,6 +136,7 @@ class RuanganController extends Controller
                 'max:30',
                 Rule::unique('ruangan', 'kode_ruangan')
                     ->where('organisasi_id', $organisasi->id)
+                    ->where(fn ($q) => $ruangan ? $q : $q->whereNull('deleted_at'))
                     ->ignore($ruangan?->id),
             ],
             'nama_ruangan' => ['required', 'string', 'max:120'],

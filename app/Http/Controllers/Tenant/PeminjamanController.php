@@ -204,7 +204,7 @@ class PeminjamanController extends Controller
                     ->where('organisasi_id', $organisasi->id)
                     ->whereNull('deleted_at'),
             ],
-            'waktu_mulai' => ['required', 'date'],
+            'waktu_mulai' => array_merge(['required', 'date'], $isEdit ? [] : ['after_or_equal:' . now()->subMinutes(5)->format('Y-m-d H:i:s')]),
             'waktu_selesai' => ['required', 'date', 'after:waktu_mulai'],
             'keperluan' => ['required', 'string', 'min:5', 'max:1000'],
             'dokumen' => $dokumenRule,
