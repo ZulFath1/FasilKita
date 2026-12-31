@@ -66,7 +66,7 @@
                             @csrf
                             <input type="hidden" name="paket_id" value="{{ $p->id }}">
                             <button type="submit" class="btn {{ $isCurrent ? 'btn-outline-secondary' : 'btn-primary' }} btn-sm w-100">
-                                {{ $isCurrent ? 'Perpanjang 30 Hari (Simulasi)' : 'Pilih Paket ' . $p->nama }}
+                                {{ $isCurrent ? 'Perpanjang 30 Hari' : 'Pilih Paket ' . $p->nama }}
                             </button>
                         </form>
                     @endif
@@ -78,7 +78,7 @@
 
 <div class="fk-panel">
     <div class="fk-panel-header">
-        <h2 class="fk-panel-title">Riwayat Tagihan Simulasi</h2>
+        <h2 class="fk-panel-title">Riwayat Tagihan</h2>
     </div>
     <div class="table-responsive">
         <table class="table fk-table">
@@ -89,6 +89,7 @@
                     <th>Jumlah</th>
                     <th>Masa Aktif</th>
                     <th>Status</th>
+                    <th class="text-end">Pembayaran</th>
                 </tr>
             </thead>
             <tbody>
@@ -101,14 +102,33 @@
                             @if($t->mulai_pada && $t->berakhir_pada)
                                 {{ $t->mulai_pada->format('d/m/Y') }} – {{ $t->berakhir_pada->format('d/m/Y') }}
                             @else
-                                Menunggu konfirmasi Tim Penyedia
+                                {{ $t->status->value === 'menunggu' ? 'Menunggu pembayaran' : '—' }}
                             @endif
                         </td>
                         <td><span class="fk-badge fk-badge-{{ $t->status->value }}">{{ $t->status->label() }}</span></td>
+                        <td class="text-end text-nowrap">
+                            @if($t->status->value === 'menunggu' && $gatewayAktif)
+                                <button type="button" class="btn btn-primary btn-sm js-bayar" data-url="{{ route('tenant.langganan.bayar', [$org, $t]) }}">
+                                    <i class="bi bi-credit-card me-1"></i>Bayar Sekarang
+                                </button>
+                                <form method="POST" action="{{ route('tenant.langganan.cek-status', [$org, $t]) }}" class="d-inline js-cek-status {{ $t->midtrans_order_id ? '' : 'd-none' }}">
+                                    @csrf
+                                    <button type="submit" class="btn btn-outline-secondary btn-sm">Cek Status</button>
+                                </form>
+                            @elseif($t->status->value === 'menunggu')
+                                <span class="small text-muted">Menunggu konfirmasi Tim Penyedia</span>
+                            @elseif($t->dibayar_pada)
+                                <span class="small text-muted">Lunas {{ $t->dibayar_pada->format('d/m/Y H:i') }}</span>
+                            @elseif($t->metode_pembayaran === 'manual')
+                                <span class="small text-muted">Dikonfirmasi manual</span>
+                            @else
+                                <span class="small text-muted">—</span>
+                            @endif
+                        </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="fk-empty py-4">Belum ada riwayat tagihan berbayar.</td>
+                        <td colspan="6" class="fk-empty py-4">Belum ada riwayat tagihan berbayar.</td>
                     </tr>
                 @endforelse
             </tbody>
@@ -116,3 +136,44 @@
     </div>
 </div>
 @endsection
+
+@if($gatewayAktif)
+@push('scripts')
+<script src="{{ config('midtrans.snap_js_url') }}" data-client-key="{{ config('midtrans.client_key') }}"></script>
+<script>
+document.querySelectorAll('.js-bayar').forEach(function (btn) {
+    btn.addEventListener('click', async function () {
+        btn.disabled = true;
+        try {
+            const res = await fetch(btn.dataset.url, {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                },
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                alert((data.errors && data.errors.tagihan && data.errors.tagihan[0]) || data.message || 'Gagal memulai pembayaran.');
+                btn.disabled = false;
+                return;
+            }
+            const cekStatus = function () {
+                const form = btn.closest('td').querySelector('.js-cek-status');
+                if (form) { form.submit(); } else { window.location.reload(); }
+            };
+            window.snap.pay(data.snap_token, {
+                onSuccess: cekStatus,
+                onPending: cekStatus,
+                onError: cekStatus,
+                onClose: cekStatus,
+            });
+        } catch (e) {
+            alert('Gagal menghubungi server pembayaran.');
+            btn.disabled = false;
+        }
+    });
+});
+</script>
+@endpush
+@endif

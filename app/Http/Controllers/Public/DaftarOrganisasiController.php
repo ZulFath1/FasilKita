@@ -103,7 +103,7 @@ class DaftarOrganisasiController extends Controller
         $request->session()->regenerate();
 
         $pesan = $tagihan
-            ? "Organisasi {$organisasi->nama} berhasil dibuat! Tagihan {$tagihan->nomor_tagihan} untuk paket {$paket->nama} menunggu konfirmasi penyedia. Sementara itu Anda sudah dapat memakai batas paket Gratis."
+            ? "Organisasi {$organisasi->nama} berhasil dibuat! Tagihan {$tagihan->nomor_tagihan} untuk paket {$paket->nama} menunggu pembayaran (menu Paket Langganan). Sementara itu Anda sudah dapat memakai batas paket Gratis."
             : "Organisasi {$organisasi->nama} berhasil dibuat dengan paket Gratis. Bagikan kode gabung {$organisasi->kode_gabung} kepada anggota Anda.";
 
         return redirect()->route('tenant.dasbor', $organisasi)->with('success', $pesan);

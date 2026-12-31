@@ -3,6 +3,7 @@
 use App\Http\Controllers\Public\DaftarOrganisasiController;
 use App\Http\Controllers\Public\LandingController;
 use App\Http\Controllers\Public\LoginController as PublicLoginController;
+use App\Http\Controllers\Public\MidtransWebhookController;
 use App\Http\Controllers\SuperAdmin\AuthController as SuperAdminAuthController;
 use App\Http\Controllers\SuperAdmin\OrganisasiController as SuperAdminOrganisasiController;
 use App\Http\Controllers\SuperAdmin\PaketController as SuperAdminPaketController;
@@ -29,6 +30,9 @@ Route::get('/login', [PublicLoginController::class, 'showLogin'])->name('login')
 Route::post('/login', [PublicLoginController::class, 'login'])->name('login.post');
 Route::get('/daftar', [DaftarOrganisasiController::class, 'create'])->name('daftar.create');
 Route::post('/daftar', [DaftarOrganisasiController::class, 'store'])->name('daftar.store');
+
+// Notifikasi pembayaran dari Midtrans (server ke server, dikecualikan dari CSRF)
+Route::post('/midtrans/notifikasi', MidtransWebhookController::class)->name('midtrans.notifikasi');
 
 // 2. Panel Super Admin (Tim Penyedia — tanpa halaman isi peminjaman pelanggan)
 Route::prefix('super-admin')->name('super-admin.')->group(function () {
@@ -139,6 +143,8 @@ Route::prefix('{organisasi:slug}')
 
                 Route::get('/langganan', [LanggananController::class, 'index'])->name('langganan.index');
                 Route::post('/langganan/pilih', [LanggananController::class, 'pilihPaket'])->name('langganan.pilih');
+                Route::post('/langganan/{langganan}/bayar', [LanggananController::class, 'bayar'])->name('langganan.bayar');
+                Route::post('/langganan/{langganan}/cek-status', [LanggananController::class, 'cekStatus'])->name('langganan.cek-status');
             });
         });
     });

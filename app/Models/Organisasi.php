@@ -29,6 +29,7 @@ class Organisasi extends Model
         'images',
         'up',
         'health',
+        'midtrans',
     ];
 
     public const JENIS_OPTIONS = [

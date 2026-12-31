@@ -18,7 +18,14 @@ class Langganan extends Model
         'mulai_pada',
         'berakhir_pada',
         'status',
+        'midtrans_order_id',
+        'snap_token',
+        'metode_pembayaran',
+        'status_pembayaran',
+        'dibayar_pada',
     ];
+
+    protected $hidden = ['snap_token'];
 
     protected function casts(): array
     {
@@ -26,6 +33,7 @@ class Langganan extends Model
             'jumlah_tagihan' => 'integer',
             'mulai_pada' => 'datetime',
             'berakhir_pada' => 'datetime',
+            'dibayar_pada' => 'datetime',
             'status' => StatusLangganan::class,
         ];
     }

@@ -126,9 +126,9 @@ class LanggananService
         });
     }
 
-    public function konfirmasiTagihan(Langganan $langganan): Langganan
+    public function konfirmasiTagihan(Langganan $langganan, array $pembayaran = ['metode_pembayaran' => 'manual']): Langganan
     {
-        return DB::transaction(function () use ($langganan): Langganan {
+        return DB::transaction(function () use ($langganan, $pembayaran): Langganan {
             Langganan::where('organisasi_id', $langganan->organisasi_id)
                 ->where('status', StatusLangganan::Aktif->value)
                 ->where('id', '!=', $langganan->id)
@@ -138,6 +138,7 @@ class LanggananService
                 'mulai_pada' => now(),
                 'berakhir_pada' => now()->addDays(30),
                 'status' => StatusLangganan::Aktif,
+                ...$pembayaran,
             ]);
 
             return $langganan->fresh(['paket', 'organisasi']);

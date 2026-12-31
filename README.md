@@ -1,3 +1,34 @@
+# FasilKita
+
+## Pembayaran Langganan (Midtrans Snap)
+
+Tagihan paket berbayar (Dasar dan Pro) dibayar lewat payment gateway Midtrans Snap.
+
+1. Daftar akun sandbox di https://dashboard.sandbox.midtrans.com, lalu buka **Settings → Access Keys**.
+2. Isi `.env`:
+   ```
+   MIDTRANS_SERVER_KEY=SB-Mid-server-xxxx
+   MIDTRANS_CLIENT_KEY=SB-Mid-client-xxxx
+   MIDTRANS_IS_PRODUCTION=false
+   ```
+   lalu jalankan `php artisan config:clear` dan `php artisan migrate`.
+3. Di dashboard Midtrans, isi **Payment Notification URL** dengan `https://<domain-anda>/midtrans/notifikasi`.
+
+Alur: admin organisasi memilih paket di menu **Paket Langganan** → tagihan dibuat → **Bayar Sekarang** membuka popup Snap → setelah lunas, Midtrans memanggil `/midtrans/notifikasi` dan paket aktif otomatis selama 30 hari.
+
+Saat dijalankan di `localhost`, Midtrans tidak bisa memanggil URL notifikasi. Setelah membayar, klik **Cek Status** (atau tutup popup) dan aplikasi akan menanyakan status langsung ke API Midtrans. Kalau key Midtrans dikosongkan, aplikasi kembali ke alur lama: tagihan dikonfirmasi manual oleh Super Admin.
+
+## Pengujian
+
+```
+php artisan test
+```
+
+- `tests/Feature/BatasPaketLanggananTest.php`: batas pengguna aktif tiap paket (Gratis 25, Dasar 300, Pro tanpa batas) lewat tiga jalur (admin menambah anggota, pendaftaran mandiri, aktivasi ulang akun), plus batas ruangan dan alat, dan perubahan batas setelah upgrade lalu kedaluwarsa.
+- `tests/Feature/PaymentGatewayMidtransTest.php`: alur pembayaran Midtrans (API di-mock, tanpa internet), termasuk verifikasi signature, nominal, notifikasi ganda, expire, dan cek status.
+
+---
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">

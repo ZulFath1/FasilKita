@@ -54,7 +54,14 @@
                                 —
                             @endif
                         </td>
-                        <td><span class="fk-badge fk-badge-{{ $t->status->value }}">{{ $t->status->label() }}</span></td>
+                        <td>
+                            <span class="fk-badge fk-badge-{{ $t->status->value }}">{{ $t->status->label() }}</span>
+                            @if($t->metode_pembayaran)
+                                <div class="small text-muted mt-1">{{ $t->metode_pembayaran === 'manual' ? 'Konfirmasi manual' : 'Midtrans · ' . str_replace('_', ' ', $t->metode_pembayaran) }}</div>
+                            @elseif($t->status_pembayaran)
+                                <div class="small text-muted mt-1">Midtrans · {{ $t->status_pembayaran }}</div>
+                            @endif
+                        </td>
                         <td class="text-end">
                             @if($t->status->value === 'menunggu')
                                 <form method="POST" action="{{ route('super-admin.tagihan.konfirmasi', $t) }}" class="d-inline">
