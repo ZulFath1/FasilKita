@@ -36,6 +36,7 @@ class PaymentGatewayMidtransTest extends TestCase
         config([
             'midtrans.server_key' => self::SERVER_KEY,
             'midtrans.client_key' => 'SB-Mid-client-UJI',
+            'midtrans.signature_key' => '',
         ]);
 
         $this->studio = Organisasi::where('slug', 'nada-studio')->firstOrFail();
@@ -157,6 +158,19 @@ class PaymentGatewayMidtransTest extends TestCase
         $this->post('/midtrans/notifikasi', [])->assertForbidden();
 
         $this->assertSame(StatusLangganan::Menunggu, $tagihan->fresh()->status);
+    }
+
+    public function test_notifikasi_diverifikasi_dengan_signature_secret_key_bila_diisi(): void
+    {
+        $tagihan = $this->tagihanSiapBayar();
+        $payload = $this->notifikasi($tagihan, 'settlement');
+        config(['midtrans.signature_key' => 'Mid-signature-UJI']);
+
+        // Tanda tangan memakai server key tidak lagi diterima.
+        $this->postJson('/midtrans/notifikasi', $payload)->assertForbidden();
+
+        $payload['signature_key'] = hash('sha512', $payload['order_id'] . $payload['status_code'] . $payload['gross_amount'] . 'Mid-signature-UJI');
+        $this->postJson('/midtrans/notifikasi', $payload)->assertOk()->assertJson(['status' => 'aktif']);
     }
 
     public function test_notifikasi_dengan_nominal_berbeda_diabaikan(): void

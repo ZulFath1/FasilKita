@@ -92,7 +92,8 @@ class MidtransService
     public function signatureValid(array $payload): bool
     {
         $signature = (string) ($payload['signature_key'] ?? '');
-        if ($signature === '' || config('midtrans.server_key') === '') {
+        $secret = config('midtrans.signature_key') ?: config('midtrans.server_key');
+        if ($signature === '' || $secret === '') {
             return false;
         }
 
@@ -100,7 +101,7 @@ class MidtransService
             ($payload['order_id'] ?? '') .
             ($payload['status_code'] ?? '') .
             ($payload['gross_amount'] ?? '') .
-            config('midtrans.server_key')
+            $secret
         );
 
         return hash_equals($expected, $signature);

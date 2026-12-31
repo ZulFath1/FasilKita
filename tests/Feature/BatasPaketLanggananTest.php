@@ -132,7 +132,7 @@ class BatasPaketLanggananTest extends TestCase
 
     public function test_upgrade_lewat_pembayaran_menaikkan_batas_dan_kedaluwarsa_kembali_ke_gratis(): void
     {
-        config(['midtrans.server_key' => 'SB-Mid-server-UJI', 'midtrans.client_key' => 'SB-Mid-client-UJI']);
+        config(['midtrans.server_key' => 'SB-Mid-server-UJI', 'midtrans.client_key' => 'SB-Mid-client-UJI', 'midtrans.signature_key' => '']);
         [$org, $admin] = $this->buatOrganisasi('Gratis');
         $this->isiPengguna($org, 24);
 

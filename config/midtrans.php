@@ -5,6 +5,8 @@ $production = (bool) env('MIDTRANS_IS_PRODUCTION', false);
 return [
     'server_key' => env('MIDTRANS_SERVER_KEY', ''),
     'client_key' => env('MIDTRANS_CLIENT_KEY', ''),
+    // Signature Secret Key untuk verifikasi notifikasi. Akun lama: boleh kosong (sama dengan server key).
+    'signature_key' => env('MIDTRANS_SIGNATURE_KEY', ''),
     'is_production' => $production,
 
     'snap_url' => $production

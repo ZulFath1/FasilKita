@@ -9,6 +9,7 @@ Tagihan paket berbayar (Dasar dan Pro) dibayar lewat payment gateway Midtrans Sn
    ```
    MIDTRANS_SERVER_KEY=SB-Mid-server-xxxx
    MIDTRANS_CLIENT_KEY=SB-Mid-client-xxxx
+   MIDTRANS_SIGNATURE_KEY=isi_signature_secret_key
    MIDTRANS_IS_PRODUCTION=false
    ```
    lalu jalankan `php artisan config:clear` dan `php artisan migrate`.
